@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus ERP India - Student Dashboard</title>
+<meta name="description" content="Campus ERP India - Manage B.Tech courses, view CGPA/SGPA, and track attendance">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="css/style.css">
+    <script defer src="js/branding.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+<h2><i class="fas fa-graduation-cap"></i> Campus ERP India</h2>
+            <ul>
+                <li><a href="#" class="active" onclick="showSection('profile')"><i class="fas fa-user"></i>Profile</a></li>
+                <li><a href="#" onclick="showSection('courses')"><i class="fas fa-book"></i>Available Courses</a></li>
+                <li><a href="#" onclick="showSection('my-courses')"><i class="fas fa-bookmark"></i>My Courses</a></li>
+                <li><a href="#" onclick="showSection('grades')"><i class="fas fa-chart-line"></i>Grades</a></li>
+                <li><a href="#" onclick="showSection('attendance')"><i class="fas fa-calendar-check"></i>Attendance</a></li>
+                <li><a href="#" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+<div class="profile-header">
+                <h1>Student Dashboard</h1>
+                <div class="header-actions">
+                    <span id="sessionBadge" class="session-badge" title="Academic session">AY • --</span>
+                    <button class="btn btn-primary logout-btn-header" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+<div id="profile" class="section active">
+                <div class="card">
+                    <h2><i class="fas fa-user-circle"></i> Student Profile</h2>
+                    <div id="profileDetails"></div>
+                    <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+                        <a class="btn btn-secondary" href="student-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="courses" class="section">
+                <div class="card">
+                    <h2><i class="fas fa-book-open"></i> Available Courses</h2>
+                    <div id="availableCourses" class="course-list"></div>
+                </div>
+            </div>
+            
+            <div id="my-courses" class="section">
+                <div class="card">
+                    <h2><i class="fas fa-bookmark"></i> My Registered Courses</h2>
+                    <div id="myCourses" class="course-list"></div>
+                </div>
+            </div>
+            
+            <div id="grades" class="section">
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> My Grades</h2>
+                    <div id="gradesList"></div>
+                </div>
+            </div>
+            
+            <div id="attendance" class="section">
+                <div class="card">
+                    <h2><i class="fas fa-calendar-check"></i> Attendance Record</h2>
+                    <div id="attendanceOverview"></div>
+                    <div id="attendanceDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

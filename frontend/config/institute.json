@@ -1,0 +1,14 @@
+{
+  "instituteName": "College Campus ERP",
+  "shortName": "College Campus",
+  "motto": "Knowledge, Innovation, Excellence",
+  "logoUrl": "",
+  "faviconUrl": "",
+  "addressLine1": "Example Campus, Academic Road",
+  "addressLine2": "Near Tech Park",
+  "city": "Noida",
+  "state": "Uttar Pradesh",
+  "pin": "600036",
+  "phone": "+91-44-1234 5678",
+  "email": "info@example.edu.in"
+}

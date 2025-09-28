@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile</title>
+  <meta name="description" content="Student profile — view and update your information and profile photo" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page" style="background: none;">
+  <div class="container" style="max-width: 1040px;">
+    <div class="modern-card" style="margin: 24px auto;">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="card-title"><i class="fas fa-user-circle"></i> Student Profile</h3>
+        <a class="btn btn-secondary" href="dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+      </div>
+      <div class="card-body">
+        <div class="profile-layout">
+          <div class="profile-left">
+            <div class="avatar-wrapper">
+              <img id="avatarPreview" alt="Profile Photo" />
+              <label for="avatarInput" class="btn btn-sm btn-primary upload-btn"><i class="fas fa-upload"></i> Upload Photo</label>
+              <input id="avatarInput" type="file" accept="image/*" hidden />
+              <small class="hint">JPG/PNG, up to 1MB</small>
+            </div>
+
+            <div class="summary">
+              <h4>Account</h4>
+              <p><strong>Name:</strong> <span id="sumName"></span></p>
+              <p><strong>Email:</strong> <span id="sumEmail"></span></p>
+              <p><strong>Student ID:</strong> <span id="sumStudentId"></span></p>
+              <p><strong>Status:</strong> <span id="sumStatus" class="badge badge-success">Active</span></p>
+            </div>
+          </div>
+
+          <div class="profile-right">
+            <form id="profileForm" class="profile-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Contact Number</label>
+                  <input type="tel" id="contactNumber" placeholder="10-digit phone" />
+                </div>
+                <div class="form-group">
+                  <label>Street</label>
+                  <input type="text" id="addrStreet" placeholder="Street address" />
+                </div>
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" id="addrCity" placeholder="City" />
+                </div>
+                <div class="form-group">
+                  <label>State</label>
+                  <input type="text" id="addrState" placeholder="State" />
+                </div>
+                <div class="form-group">
+                  <label>Zip Code</label>
+                  <input type="text" id="addrZip" placeholder="6-digit ZIP" />
+                </div>
+                <div class="form-group">
+                  <label>Country</label>
+                  <input type="text" id="addrCountry" placeholder="Country" />
+                </div>
+              </div>
+
+              <h4 style="margin-top:24px;">Guardian</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Contact Number</label>
+                  <input type="tel" id="guardianPhone" placeholder="10-digit phone" />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="guardianEmail" placeholder="guardian@example.com" />
+                </div>
+              </div>
+
+              <div style="margin-top:24px;display:flex;gap:12px;">
+                <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> Save Changes</button>
+                <button type="button" class="btn btn-secondary" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"><i class="fas fa-spinner fa-spin"></i></div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/student-profile.js"></script>
+  <script defer src="js/branding.js"></script>
+</body>
+</html>

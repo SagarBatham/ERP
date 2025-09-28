@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus ERP India - Faculty Dashboard</title>
+<meta name="description" content="Campus ERP India - Faculty Dashboard to manage B.Tech courses, grades, and attendance">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="css/style.css">
+    <script defer src="js/branding.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+<h2><i class="fas fa-chalkboard-teacher"></i> Campus ERP India</h2>
+            <ul>
+                <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-tachometer-alt"></i>Overview</a></li>
+                <li><a href="#" onclick="showSection('my-courses')"><i class="fas fa-book"></i>My Courses</a></li>
+                <li><a href="#" onclick="showSection('students')"><i class="fas fa-users"></i>Students</a></li>
+                <li><a href="#" onclick="showSection('grades')"><i class="fas fa-star"></i>Grade Management</a></li>
+                <li><a href="#" onclick="showSection('attendance')"><i class="fas fa-calendar-check"></i>Attendance</a></li>
+                <li><a href="#" onclick="showSection('schedule')"><i class="fas fa-calendar-alt"></i>Schedule</a></li>
+                <li><a href="#" onclick="showSection('resources')"><i class="fas fa-folder"></i>Resources</a></li>
+                <li><a href="#" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="profile-header">
+                <h1>Faculty Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="showNotification('Messages checked', 'success')">
+                        <i class="fas fa-envelope"></i> Messages
+                    </button>
+                    <button class="btn btn-primary logout-btn-header" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Active Courses</span>
+                            <div class="stat-card-icon" style="background: var(--gradient-primary);">
+                                <i class="fas fa-book"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="activeCourses">6</div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+2 this semester</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Total Students</span>
+                            <div class="stat-card-icon" style="background: var(--gradient-success);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="totalStudents">187</div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+15 new enrollments</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Avg. Attendance</span>
+                            <div class="stat-card-icon" style="background: var(--gradient-info);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="avgAttendance">89.2%</div>
+                        <div class="stat-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+3.2% improvement</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Grades Pending</span>
+                            <div class="stat-card-icon" style="background: var(--gradient-warning);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value" id="pendingGrades">23</div>
+                        <div class="stat-card-change negative">
+                            <i class="fas fa-clock"></i>
+                            <span>Need attention</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                    <div class="modern-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-bar"></i>
+                                Class Performance
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="performanceChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="modern-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-calendar-alt"></i>
+                                Today's Schedule
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="schedule-item">
+                                <div class="schedule-time">09:00 AM</div>
+                                <div class="schedule-details">
+                                    <h4>Database Management Systems</h4>
+                                    <p>Room: CS-201 | Students: 45</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">11:00 AM</div>
+                                <div class="schedule-details">
+                                    <h4>Software Engineering Lab</h4>
+                                    <p>Lab: CS-Lab-1 | Students: 30</p>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">02:00 PM</div>
+                                <div class="schedule-details">
+                                    <h4>Data Structures</h4>
+                                    <p>Room: CS-101 | Students: 50</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Courses Section -->
+            <div id="my-courses" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-book"></i>
+                            My Courses
+                        </h3>
+                        <button class="btn btn-primary" onclick="showNotification('Course creation feature coming soon', 'info')">
+                            <i class="fas fa-plus"></i> New Course
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="course-list" id="facultyCourses">
+                            <!-- Faculty courses will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Students Section -->
+            <div id="students" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-users"></i>
+                            Students Overview
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="search-and-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search students..." id="studentSearch">
+                            </div>
+                            <div class="filter-controls">
+                                <select id="courseFilter">
+                                    <option value="">All Courses</option>
+                                    <option value="CS301">Database Management Systems</option>
+                                    <option value="CS302">Software Engineering</option>
+                                    <option value="CS201">Data Structures</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Course</th>
+                                        <th>Attendance</th>
+                                        <th>Current Grade</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTable">
+                                    <!-- Students will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grade Management Section -->
+            <div id="grades" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-star"></i>
+                            Grade Management
+                        </h3>
+                        <button class="btn btn-primary" onclick="showNotification('Bulk grade import feature coming soon', 'info')">
+                            <i class="fas fa-upload"></i> Import Grades
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="grade-tabs">
+                            <button class="tab-btn active" onclick="showGradeTab('assignments')">Assignments</button>
+                            <button class="tab-btn" onclick="showGradeTab('exams')">Exams</button>
+                            <button class="tab-btn" onclick="showGradeTab('final')">Final Grades</button>
+                        </div>
+                        
+                        <div id="assignmentsTab" class="grade-tab-content active">
+                            <div id="assignmentsList">
+                                <!-- Assignment grades will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div id="examsTab" class="grade-tab-content">
+                            <div id="examsList">
+                                <!-- Exam grades will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div id="finalTab" class="grade-tab-content">
+                            <div id="finalGrades">
+                                <!-- Final grades will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Attendance Section -->
+            <div id="attendance" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar-check"></i>
+                            Attendance Management
+                        </h3>
+                        <button class="btn btn-primary" onclick="showNotification('Mark attendance feature coming soon', 'info')">
+                            <i class="fas fa-check"></i> Mark Today's Attendance
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-overview">
+                            <div class="attendance-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">89.2%</span>
+                                    <span class="stat-label">Overall Average</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">156</span>
+                                    <span class="stat-label">Classes Held</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Students at Risk</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="attendance-chart-container">
+                            <canvas id="attendanceChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule Section -->
+            <div id="schedule" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Class Schedule
+                        </h3>
+                        <button class="btn btn-primary" onclick="showNotification('Schedule modification feature coming soon', 'info')">
+                            <i class="fas fa-edit"></i> Modify Schedule
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="schedule-grid" id="weeklySchedule">
+                            <!-- Weekly schedule will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources Section -->
+            <div id="resources" class="section">
+                <div class="modern-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-folder"></i>
+                            Course Resources
+                        </h3>
+                        <button class="btn btn-primary" onclick="showNotification('File upload feature coming soon', 'info')">
+                            <i class="fas fa-upload"></i> Upload Resource
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="resources-grid" id="courseResources">
+                            <!-- Course resources will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="js/faculty-dashboard.js"></script>
+</body>
+</html>
