@@ -9,8 +9,21 @@ const { errorHandler } = require('./middleware/errorMiddleware');
 const authRoutes = require('./routes/auth');
 const studentRoutes = require('./routes/studentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const facultyRoutes = require('./routes/facultyRoutes');
 
 const app = express();
+
+// Set default MongoDB URI if not set in environment variables
+if (!process.env.MONGODB_URI) {
+  process.env.MONGODB_URI = 'mongodb://localhost:27017/campus_erp';
+  console.log('MONGODB_URI not set, using default mongodb://localhost:27017/campus_erp');
+}
+
+// Set default JWT secret if not set in environment variables
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = 'defaultsecretkey123';
+  console.log('JWT_SECRET not set, using default secret key');
+}
 
 // Connect to database
 connectDB();
@@ -30,6 +43,7 @@ app.use(express.static(path.join(__dirname, "../frontend")));
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/faculty', facultyRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

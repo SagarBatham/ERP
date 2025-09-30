@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campus ERP India - Faculty Dashboard</title>
-<meta name="description" content="Campus ERP India - Faculty Dashboard to manage B.Tech courses, grades, and attendance">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus ERP India - Faculty Dashboard</title>
+    <meta name="description" content="Campus ERP India - Faculty Dashboard to manage B.Tech courses, grades, and attendance" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
     <script defer src="js/branding.js"></script>
 </head>
 <body>
     <div class="dashboard">
         <div class="sidebar">
-<h2><i class="fas fa-chalkboard-teacher"></i> Campus ERP India</h2>
+            <h2><i class="fas fa-chalkboard-teacher"></i> Campus ERP India</h2>
             <ul>
                 <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-tachometer-alt"></i>Overview</a></li>
                 <li><a href="#" onclick="showSection('my-courses')"><i class="fas fa-book"></i>My Courses</a></li>
@@ -28,7 +28,7 @@
                 <li><a href="#" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
             </ul>
         </div>
-        
+
         <div class="main-content">
             <div class="profile-header">
                 <h1>Faculty Dashboard</h1>
@@ -41,7 +41,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <!-- Overview Section -->
             <div id="overview" class="section active">
                 <div class="stats-grid">
@@ -58,7 +58,7 @@
                             <span>+2 this semester</span>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Total Students</span>
@@ -72,7 +72,7 @@
                             <span>+15 new enrollments</span>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Avg. Attendance</span>
@@ -86,7 +86,7 @@
                             <span>+3.2% improvement</span>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-card-header">
                             <span class="stat-card-title">Grades Pending</span>
@@ -114,7 +114,7 @@
                             <canvas id="performanceChart" width="400" height="200"></canvas>
                         </div>
                     </div>
-                    
+
                     <div class="modern-card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -148,7 +148,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- My Courses Section -->
             <div id="my-courses" class="section">
                 <div class="modern-card">
@@ -168,7 +168,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Students Section -->
             <div id="students" class="section">
                 <div class="modern-card">
@@ -193,7 +193,7 @@
                                 </select>
                             </div>
                         </div>
-                        
+
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
@@ -214,7 +214,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Grade Management Section -->
             <div id="grades" class="section">
                 <div class="modern-card">
@@ -233,19 +233,19 @@
                             <button class="tab-btn" onclick="showGradeTab('exams')">Exams</button>
                             <button class="tab-btn" onclick="showGradeTab('final')">Final Grades</button>
                         </div>
-                        
+
                         <div id="assignmentsTab" class="grade-tab-content active">
                             <div id="assignmentsList">
                                 <!-- Assignment grades will be loaded here -->
                             </div>
                         </div>
-                        
+
                         <div id="examsTab" class="grade-tab-content">
                             <div id="examsList">
                                 <!-- Exam grades will be loaded here -->
                             </div>
                         </div>
-                        
+
                         <div id="finalTab" class="grade-tab-content">
                             <div id="finalGrades">
                                 <!-- Final grades will be loaded here -->
@@ -254,7 +254,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Attendance Section -->
             <div id="attendance" class="section">
                 <div class="modern-card">
@@ -263,35 +263,44 @@
                             <i class="fas fa-calendar-check"></i>
                             Attendance Management
                         </h3>
-                        <button class="btn btn-primary" onclick="showNotification('Mark attendance feature coming soon', 'info')">
-                            <i class="fas fa-check"></i> Mark Today's Attendance
-                        </button>
                     </div>
                     <div class="card-body">
-                        <div class="attendance-overview">
-                            <div class="attendance-stats">
-                                <div class="stat-item">
-                                    <span class="stat-number">89.2%</span>
-                                    <span class="stat-label">Overall Average</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">156</span>
-                                    <span class="stat-label">Classes Held</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number">12</span>
-                                    <span class="stat-label">Students at Risk</span>
-                                </div>
+                        <div class="attendance-controls">
+                            <div class="form-group">
+                                <label for="attendanceCourseSelect">Select Course:</label>
+                                <select id="attendanceCourseSelect" name="attendanceCourseSelect">
+                                    <option value="">Select a course</option>
+                                    <!-- Courses will be loaded here by JS -->
+                                </select>
                             </div>
+
+                            <div class="form-group">
+                                <label for="attendanceDate">Select Date:</label>
+                                <input type="date" id="attendanceDate" max="" />
+                            </div>
+
+                            <button id="loadAttendanceBtn" class="btn btn-primary">Load Attendance</button>
                         </div>
-                        
-                        <div class="attendance-chart-container">
-                            <canvas id="attendanceChart" width="400" height="200"></canvas>
+
+                        <div id="attendanceTableContainer" style="margin-top: 20px; display:none;">
+                            <table class="data-table" id="attendanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Attendance rows will be dynamically added here -->
+                                </tbody>
+                            </table>
+                            <button id="submitAttendanceBtn" class="btn btn-success" style="margin-top: 10px;">Submit Attendance</button>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Schedule Section -->
             <div id="schedule" class="section">
                 <div class="modern-card">
@@ -311,7 +320,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Resources Section -->
             <div id="resources" class="section">
                 <div class="modern-card">
