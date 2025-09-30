@@ -1,127 +1,150 @@
 const mongoose = require('mongoose');
 const User = require('./models/User');
 const Student = require('./models/Student');
+const Faculty = require('./models/Faculty');
 
 mongoose.connect('mongodb://localhost:27017/ManageErp');
 
-async function seedSampleUser() {
+async function seedSampleUsers() {
   try {
-    // Check if user already exists
-    let savedUser = await User.findOne({ email: 'amit@gmail.com' });
-    if (!savedUser) {
-      // Create new User
-      savedUser = new User({
-        name: 'Amit Sharma',
-        email: 'amit@gmail.com',
-        password: 'password123', // Will be hashed automatically
+    console.log('🌱 Starting to seed sample users...');
+
+    // Create Admin User
+    let adminUser = await User.findOne({ email: 'admin@college.edu' });
+    if (!adminUser) {
+      adminUser = new User({
+        name: 'Admin User',
+        email: 'admin@college.edu',
+        password: 'admin123',
+        role: 'admin',
+        isActive: true,
+        emailVerified: true
+      });
+      await adminUser.save();
+      console.log('✅ Admin user created:', adminUser.email);
+    } else {
+      adminUser.password = 'admin123';
+      adminUser.markModified('password');
+      await adminUser.save();
+      console.log('✅ Admin user password updated:', adminUser.email);
+    }
+
+    // Create Faculty User
+    let facultyUser = await User.findOne({ email: 'faculty@college.edu' });
+    if (!facultyUser) {
+      facultyUser = new User({
+        name: 'Dr. Priya Singh',
+        email: 'faculty@college.edu',
+        password: 'faculty123',
+        role: 'faculty',
+        isActive: true,
+        emailVerified: true
+      });
+      await facultyUser.save();
+      console.log('✅ Faculty user created:', facultyUser.email);
+    } else {
+      facultyUser.password = 'faculty123';
+      facultyUser.markModified('password');
+      await facultyUser.save();
+      console.log('✅ Faculty user password updated:', facultyUser.email);
+    }
+
+    // Create Faculty Profile
+    let facultyProfile = await Faculty.findOne({ user: facultyUser._id });
+    if (!facultyProfile) {
+      facultyProfile = new Faculty({
+        user: facultyUser._id,
+        facultyId: 'FAC1234',
+        gender: 'Female',
+        dateOfBirth: new Date('1985-03-20'),
+        department: 'Computer Science',
+        designation: 'Assistant Professor',
+        qualification: 'Ph.D. in Computer Science',
+        experience: 8,
+        specialization: 'Data Structures, Algorithms',
+        dateOfJoining: new Date('2018-07-01'),
+        contactNumber: '9876543212',
+        address: {
+          street: '456 Faculty Quarters',
+          city: 'Mumbai',
+          state: 'Maharashtra',
+          zipCode: '400002',
+          country: 'India'
+        },
+        status: 'Active'
+      });
+      await facultyProfile.save();
+      console.log('✅ Faculty profile created:', facultyProfile.facultyId);
+    }
+
+    // Create Student User
+    let studentUser = await User.findOne({ email: 'student@college.edu' });
+    if (!studentUser) {
+      studentUser = new User({
+        name: 'Rahul Kumar',
+        email: 'student@college.edu',
+        password: 'student123',
         role: 'student',
         isActive: true,
         emailVerified: true
       });
-
-      await savedUser.save();
-      console.log('✅ New user created:', savedUser.email);
+      await studentUser.save();
+      console.log('✅ Student user created:', studentUser.email);
     } else {
-      // Update existing user password to trigger hashing
-      savedUser.password = 'password123';
-      savedUser.markModified('password');
-      await savedUser.save();
-      console.log('✅ Existing user password updated:', savedUser.email);
+      studentUser.password = 'student123';
+      studentUser.markModified('password');
+      await studentUser.save();
+      console.log('✅ Student user password updated:', studentUser.email);
     }
 
-    // Check if studentId already exists
-    let studentId = 'STU001';
-    let existingStudent = await Student.findOne({ studentId });
-    if (existingStudent) {
-      studentId = 'STU002';
-      existingStudent = await Student.findOne({ studentId });
-      if (existingStudent) {
-        console.log('❌ Both sample student IDs exist. Skipping student insertion.');
-        console.log('🎉 Sample Indian user added successfully!');
-        console.log('Login details:');
-        console.log('- Email:', savedUser.email);
-        console.log('- Password: password123');
-        console.log('- Student ID: Use existing');
-      } else {
-        // Create linked Student with new ID
-        const newStudent = new Student({
-          user: savedUser._id,
-          studentId: studentId,
-          department: 'Computer Science',
-          program: 'B.Tech',
-          semester: 1,
-          batch: '2023-2027',
-          dateOfBirth: new Date('2003-05-15'),
-          gender: 'Male',
-          contactNumber: '9876543210',
-          address: {
-            street: '123 Main St',
-            city: 'Mumbai',
-            state: 'Maharashtra',
-            zipCode: '400001',
-            country: 'India'
-          },
-          guardian: {
-            name: 'Rajesh Sharma',
-            relationship: 'Father',
-            contactNumber: '9876543211',
-            email: 'rajesh.sharma@example.com'
-          },
-          enrollmentDate: new Date('2023-07-01'),
-          status: 'Active',
-          currentCGPA: 8.5,
-          totalCredits: 20
-        });
-
-        const savedStudent = await newStudent.save();
-        console.log('✅ Student created:', savedStudent.studentId);
-
-        console.log('🎉 Sample Indian user and student profile added successfully!');
-        console.log('Login details:');
-        console.log('- Email:', savedUser.email);
-        console.log('- Password: password123');
-        console.log('- Student ID:', studentId);
-      }
-    } else {
-      // Create linked Student
-      const newStudent = new Student({
-        user: savedUser._id,
-        studentId: studentId,
-        department: 'Computer Science',
+    // Create Student Profile
+    let studentProfile = await Student.findOne({ user: studentUser._id });
+    if (!studentProfile) {
+      studentProfile = new Student({
+        user: studentUser._id,
+        studentId: 'CS2021001',
+        department: 'Computer Science & Engineering',
         program: 'B.Tech',
-        semester: 1,
-        batch: '2023-2027',
+        semester: 6,
+        batch: '2021-2025',
         dateOfBirth: new Date('2003-05-15'),
         gender: 'Male',
-        contactNumber: '9876543210',
+        contactNumber: '9876543213',
         address: {
-          street: '123 Main St',
+          street: '789 Student Hostel',
           city: 'Mumbai',
           state: 'Maharashtra',
-          zipCode: '400001',
+          zipCode: '400003',
           country: 'India'
         },
         guardian: {
-          name: 'Rajesh Sharma',
+          name: 'Suresh Kumar',
           relationship: 'Father',
-          contactNumber: '9876543211',
-          email: 'rajesh.sharma@example.com'
+          contactNumber: '9876543214',
+          email: 'suresh.kumar@example.com'
         },
-        enrollmentDate: new Date('2023-07-01'),
+        enrollmentDate: new Date('2021-07-01'),
         status: 'Active',
-        currentCGPA: 8.5,
-        totalCredits: 20
+        currentCGPA: 8.2,
+        totalCredits: 120
       });
-
-      const savedStudent = await newStudent.save();
-      console.log('✅ Student created:', savedStudent.studentId);
-
-      console.log('🎉 Sample Indian user and student profile added successfully!');
-      console.log('Login details:');
-      console.log('- Email:', savedUser.email);
-      console.log('- Password: password123');
-      console.log('- Student ID:', studentId);
+      await studentProfile.save();
+      console.log('✅ Student profile created:', studentProfile.studentId);
     }
+
+    console.log('\n🎉 All sample users created successfully!');
+    console.log('\n📋 Login Credentials:');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log('Admin:');
+    console.log('  Email: admin@college.edu');
+    console.log('  Password: admin123');
+    console.log('Faculty:');
+    console.log('  Email: faculty@college.edu');
+    console.log('  Password: faculty123');
+    console.log('Student:');
+    console.log('  Email: student@college.edu');
+    console.log('  Password: student123');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
   } catch (error) {
     console.error('❌ Error seeding data:', error.message);
@@ -135,4 +158,4 @@ async function seedSampleUser() {
 }
 
 // Run the seeder
-seedSampleUser();
+seedSampleUsers();
